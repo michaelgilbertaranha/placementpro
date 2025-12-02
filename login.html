@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementPro - Login/Signup</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="database.js"></script>
+</head>
+<body>
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <div class="container">
+        <div class="form-container">
+            <!-- Login Form -->
+            <form id="loginForm" class="glass-form active">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Please login to your account</p>
+                
+                <div class="form-group">
+                    <span class="material-icons">email</span>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <span class="material-icons">lock</span>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="submit-btn">Login</button>
+                
+                <p class="switch-form">
+                    Don't have an account? <a href="#" id="showSignup">Sign up</a>
+                </p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="glass-form">
+                <h2>Create Account</h2>
+                <p class="subtitle">Please fill in the details</p>
+                
+                <div class="form-group">
+                    <span class="material-icons">person</span>
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <span class="material-icons">email</span>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <span class="email-validation-status"></span>
+                </div>
+                
+                <div class="form-group">
+                    <span class="material-icons">lock</span>
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                </div>
+                
+                <div class="form-group">
+                    <span class="material-icons">lock_clock</span>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Sign Up</button>
+                
+                <p class="switch-form">
+                    Already have an account? <a href="#" id="showLogin">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize database when page loads
+        initDB().catch(error => console.error('Error initializing database:', error));
+
+        // Form switching functionality
+        document.getElementById('showSignup').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+        });
+
+        document.getElementById('showLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('loginForm').classList.add('active');
+        });
+
+        // Basic email validation
+        const validateEmail = async (email) => {
+            // Basic email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValidFormat = emailRegex.test(email);
+            
+            // Get status element if it exists (for signup form)
+            const statusElement = document.querySelector('.email-validation-status');
+            
+            if (statusElement) {
+                if (isValidFormat) {
+                    statusElement.textContent = "✓";
+                    statusElement.style.color = "#4CAF50";
+                } else {
+                    statusElement.textContent = "✗";
+                    statusElement.style.color = "#f44336";
+                }
+            }
+            
+            return isValidFormat;
+        };
+
+        // Add email validation on blur
+        document.getElementById('signupEmail').addEventListener('blur', function() {
+            if (this.value) {
+                validateEmail(this.value);
+            }
+        });
+
+        // Form submission handling
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            const isValid = await validateEmail(email);
+            
+            if (!isValid) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Store email and password (in real app, this should be done securely)
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPassword', password); // In real app, never store passwords in localStorage
+            window.location.href = 'index.html';
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const isValid = await validateEmail(email);
+            
+            if (!isValid) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            // Check if the credentials match (in real app, this should be done on server)
+            const storedEmail = localStorage.getItem('userEmail');
+            const storedPassword = localStorage.getItem('userPassword');
+
+            if (email === storedEmail && password === storedPassword) {
+                window.location.href = 'index.html';
+            } else {
+                alert('Invalid email or password');
+            }
+        });
+    </script>
+</body>
+</html>

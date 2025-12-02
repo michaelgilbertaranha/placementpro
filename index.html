@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementPro - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .company-logo-wrapper { width: 120px; height: 60px; display: flex; align-items: center; justify-content: center; margin-right: 20px; }
+        .company-logo { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .company-overview, .filter-btn { transition: all 0.3s ease-in-out; }
+        .filter-btn { border: 1px solid #e0e0e0; background: white; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 14px; color: #5f6368; }
+        .filter-btn:hover { border-color: #1a73e8; color: #1a73e8; }
+        .filter-btn.active { background: #1a73e8; color: white; border-color: #1a73e8; }
+        
+        /* Styles for clickable questions and answers */
+        .question-item .question-header { cursor: pointer; }
+        .answer-panel {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #1a73e8;
+            color: #5f6368;
+            line-height: 1.6;
+        }
+        .answer-panel pre {
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="logo">
+                    <span class="material-icons">school</span>
+                    PlacementPro
+                </div>
+            </div>
+            <nav class="navbar-right">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="#">Companies</a></li>
+                    <li><a href="#">Progress</a></li>
+                </ul>
+                <a href="login.html" class="login-signup-btn">
+                    <span class="material-icons">person</span>
+                    Login/Signup
+                </a>
+                <div class="profile-pic-container" id="profileContainer" style="display: none;">
+                    <span class="profile-initial"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <div class="search-section">
+            <div class="search-bar">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" placeholder="Search for a company (e.g., Infosys, TCS, Wipro)">
+            </div>
+            <div class="action-buttons">
+                <button class="my-progress-btn">
+                    <span class="material-icons">show_chart</span>
+                    My Progress
+                </button>
+            </div>
+        </div>
+
+        <div class="company-filters">
+            <button class="filter-btn active" data-company="infosys">Infosys</button>
+            <button class="filter-btn" data-company="tcs">TCS</button>
+            <button class="filter-btn" data-company="wipro">Wipro</button>
+            <button class="filter-btn" data-company="accenture">Accenture</button>
+            <button class="filter-btn" data-company="amazon">Amazon</button>
+        </div>
+
+        <div id="company-sections">
+            <section class="company-overview card" data-company="infosys">
+                <div class="company-header">
+                    <div class="company-logo-wrapper">
+                        <img src="https://www.infosys.com/content/dam/infosys-web/en/global-resource/media-resources/infosys-dark-blue.svg" alt="Infosys Logo" class="company-logo">
+                    </div>
+                    <div class="company-info">
+                        <h3>Infosys</h3>
+                        <p>IT Services & Consulting</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="company-overview card" data-company="tcs" style="display: none;">
+                <div class="company-header">
+                    <div class="company-logo-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Tata_Consultancy_Services_Logo.svg/2560px-Tata_Consultancy_Services_Logo.svg.png" alt="TCS Logo" class="company-logo">
+                    </div>
+                    <div class="company-info">
+                        <h3>TCS</h3>
+                        <p>IT Services & Business Solutions</p>
+                    </div>
+                </div>
+            </section>
+            </div>
+
+        <section class="placement-rounds" id="placement-rounds">
+            <h2>Placement Rounds</h2>
+            <div class="rounds-grid">
+                <div class="round-card card">
+                    <div class="round-header">
+                        <div class="round-icon" style="background-color: #e0f2f7; color: #03a9f4;">
+                            <span class="material-icons">looks_one</span>
+                        </div>
+                        <div class="round-title">
+                            <h3>Round 1</h3>
+                            <p>Aptitude test</p>
+                        </div>
+                    </div>
+                    <div id="company-specific-buttons">
+                        <a href="TCSquestion.html" class="view-practice-btn tcs-btn" style="display: none; text-decoration: none;">
+                           Practice TCS Questions
+                        </a>
+                        <a href="questions.html" class="view-practice-btn infosys-btn" style="display: flex; text-decoration: none;">
+                           Practice Infosys Questions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="round-card card">
+                    <div class="round-header">
+                        <div class="round-icon" style="background-color: #fce4ec; color: #e91e63;">
+                            <span class="material-icons">code</span>
+                        </div>
+                        <div class="round-title">
+                            <h3>Round 2</h3>
+                            <p>Technical Interview</p>
+                        </div>
+                    </div>
+                    <button class="view-practice-btn">
+                        <span class="material-icons">visibility</span>
+                        View & Practice
+                    </button>
+                </div>
+
+                <div class="round-card card">
+                    <div class="round-header">
+                        <div class="round-icon" style="background-color: #e8f5e9; color: #4caf50;">
+                            <span class="material-icons">group</span>
+                        </div>
+                        <div class="round-title">
+                            <h3>Round 3</h3>
+                            <p>HR Interview</p>
+                        </div>
+                    </div>
+                    <a href="HRquestions.html?company=infosys" id="hrRoundLink" class="view-practice-btn" style="text-decoration: none;">
+                        <span class="material-icons">visibility</span>
+                        View & Practice
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="previous-questions">
+            <h2>Previous Year Questions - Technical Interview</h2>
+            
+            <div class="question-item card">
+                <div class="question-header" data-toggle="answer">
+                    <p class="question-number">Q1.</p>
+                    <p class="question-text">What is the difference between stack and heap memory?</p>
+                </div>
+                <div class="answer-panel">
+                    <strong>Stack:</strong> Used for static memory allocation and stores primitive types and references to objects. Memory is managed automatically (LIFO - Last-In, First-Out), is fast, but has a limited size.<br><br>
+                    <strong>Heap:</strong> Used for dynamic memory allocation and stores objects themselves. Memory must be managed manually (in languages like C++) or by a garbage collector (in languages like Java/JavaScript), is slower, but is much larger.
+                </div>
+                <div class="question-meta">
+                    <span class="asked-in">Asked in 2023</span>
+                </div>
+            </div>
+
+            <div class="question-item card">
+                <div class="question-header" data-toggle="answer">
+                    <p class="question-number">Q2.</p>
+                    <p class="question-text">Explain the concept of OOP's. List its main principles.</p>
+                </div>
+                 <div class="answer-panel">
+                    Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code. The main principles are:<br>
+                    <strong>1. Encapsulation:</strong> Bundling data and methods that operate on the data within one unit (an object).<br>
+                    <strong>2. Abstraction:</strong> Hiding complex implementation details and showing only essential features.<br>
+                    <strong>3. Inheritance:</strong> A mechanism where a new class inherits properties and behaviors from an existing class.<br>
+                    <strong>4. Polymorphism:</strong> The ability of a method to do different things based on the object it is acting upon.
+                </div>
+                <div class="question-meta">
+                    <span class="asked-in">Asked in 2022</span>
+                </div>
+            </div>
+
+            <div class="question-item card">
+                <div class="question-header" data-toggle="answer">
+                    <p class="question-number">Q3.</p>
+                    <p class="question-text">Write a program to reverse a linked list.</p>
+                </div>
+                 <div class="answer-panel">
+                    Here is a JavaScript implementation:<br>
+                    <pre><code>function reverseLinkedList(head) {
+    let prev = null;
+    let current = head;
+    let next = null;
+    while (current !== null) {
+        next = current.next;
+        current.next = prev;
+        prev = current;
+        current = next;
+    }
+    return prev;
+}</code></pre>
+                </div>
+                <div class="question-meta">
+                    <span class="asked-in">Asked in 2021</span>
+                </div>
+            </div>
+            <div class="view-more-questions">
+                <a href="#">View more questions</a>
+            </div>
+        </section>
+
+        <section class="call-to-action card">
+            <div class="cta-content">
+                <h3>Ready to ace your dream placement?</h3>
+                <p>Start preparing now with company-specific questions, curated by real students!</p>
+            </div>
+            <button class="get-started-btn">
+                <span class="material-icons">play_arrow</span>
+                Get Started
+            </button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; PlacementPro @ 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- SCRIPT FOR PROFILE ICON ---
+        window.addEventListener('DOMContentLoaded', function() {
+            const userEmail = localStorage.getItem('userEmail');
+            const profileContainer = document.getElementById('profileContainer');
+            const profileInitial = document.querySelector('.profile-initial');
+            const loginButton = document.querySelector('.login-signup-btn');
+
+            if (userEmail) {
+                profileInitial.textContent = userEmail.charAt(0).toUpperCase();
+                profileContainer.style.display = 'flex';
+                loginButton.style.display = 'none';
+            } else {
+                profileContainer.style.display = 'none';
+                loginButton.style.display = 'flex';
+            }
+        });
+
+        // --- SCRIPT FOR COMPANY FILTERS ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const companySections = document.querySelectorAll('.company-overview');
+            const tcsBtn = document.querySelector('.tcs-btn');
+            const infosysBtn = document.querySelector('.infosys-btn');
+            const hrRoundLink = document.getElementById('hrRoundLink');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const company = this.dataset.company;
+
+                    companySections.forEach(section => {
+                        section.style.display = section.dataset.company === company ? 'block' : 'none';
+                    });
+                    
+                    hrRoundLink.href = `HRquestions.html?company=${company}`;
+
+                    if (company === 'tcs') {
+                        tcsBtn.style.display = 'flex';
+                        infosysBtn.style.display = 'none';
+                    } else if (company === 'infosys') {
+                        tcsBtn.style.display = 'none';
+                        infosysBtn.style.display = 'flex';
+                    } else {
+                         tcsBtn.style.display = 'none';
+                         infosysBtn.style.display = 'none';
+                    }
+                });
+            });
+             // Set initial state for Infosys
+            document.querySelector('.filter-btn[data-company="infosys"]').click();
+        });
+
+        // --- SCRIPT FOR TOGGLING ANSWERS ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionHeaders = document.querySelectorAll('.question-header[data-toggle="answer"]');
+            questionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const answerPanel = this.nextElementSibling;
+                    if (answerPanel && answerPanel.classList.contains('answer-panel')) {
+                        const isVisible = answerPanel.style.display === 'block';
+                        answerPanel.style.display = isVisible ? 'none' : 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

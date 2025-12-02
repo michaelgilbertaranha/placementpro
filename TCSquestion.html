@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>PlacementPro - TCS Aptitude Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Base styles */
+        body {
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .profile-pic-container {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e91e63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .profile-initial {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Question container styles */
+        .question-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .header-section {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .company-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: #0077c5; /* TCS blue */
+        }
+
+        .test-info {
+            margin-top: 5px;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        /* Question card styles */
+        .question-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .question-bookmark {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: #5f6368;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+        }
+
+        .question-text {
+            font-size: 16px;
+            color: #202124;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .question-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #dadce0;
+        }
+
+        .year-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            background-color: #e8f0fe;
+            color: #0077c5;
+            border: 1px solid #0077c5;
+        }
+
+        /* Options styles */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            background-color: #f8f9fa;
+            border-color: #0077c5;
+        }
+
+        .option-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #5f6368;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .option-item input[type="radio"] {
+            display: none;
+        }
+
+        .option-item input[type="radio"]:checked + .option-radio {
+            border-color: #0077c5;
+        }
+
+        .option-item input[type="radio"]:checked + .option-radio:after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #0077c5;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .option-text {
+            font-size: 14px;
+            color: #202124;
+        }
+
+        .option-item.correct {
+            background-color: #e6f4ea;
+            border-color: #34a853;
+        }
+
+        .option-item.incorrect {
+            background-color: #fce8e6;
+            border-color: #d93025;
+        }
+
+        /* Buttons */
+        .submit-answer-btn, .view-solution-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-answer-btn {
+            background: #0077c5;
+            color: white;
+            border: none;
+        }
+
+        .view-solution-btn {
+            background: white;
+            color: #0077c5;
+            border: 1px solid #0077c5;
+        }
+
+        /* Solution panel */
+        .solution-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #34a853;
+        }
+
+        .solution-panel.visible {
+            display: block;
+        }
+
+        .solution-panel h4 {
+            margin: 0 0 8px 0;
+            color: #202124;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .solution-panel p {
+            margin: 0;
+            color: #5f6368;
+            line-height: 1.5;
+        }
+
+        /* Navigation section */
+        .navigation-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .prev-btn {
+            border: 1px solid #dadce0;
+            background: white;
+            color: #0077c5;
+        }
+
+        .next-btn {
+            background: #0077c5;
+            color: white;
+            border: none;
+        }
+
+        /* Test status */
+        .test-status {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .status-items {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        .end-test-btn {
+            color: #d93025;
+            border: none;
+            background: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        /* Progress indicator (hidden) */
+        .progress-indicator {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-container {
+                padding: 0 10px;
+            }
+
+            .header-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .status-items {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+        /* last existing CSS rules... */
+
+/* 🟦 Paste the AI Assistant CSS below this line */
+
+.ai-assistant {
+    position: relative;
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ai-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #1a73e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.ai-button .material-icons {
+    color: #fff;
+    font-size: 24px;
+}
+
+.ai-panel {
+    position: absolute;
+    right: 56px;
+    bottom: 0;
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 12px 16px;
+    display: none;
+    z-index: 10;
+}
+
+.ai-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #1a73e8;
+    margin-bottom: 8px;
+}
+
+.ai-panel-header .material-icons {
+    font-size: 20px;
+}
+
+.ai-content p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #202124;
+}
+
+.ai-content ul {
+    padding-left: 18px;
+    margin: 4px 0;
+    font-size: 13px;
+    color: #202124;
+}
+
+/* 🟥 Paste above this line */
+</style>
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="logo">
+                    <span class="material-icons">school</span>
+                    PlacementPro - TCS Questions
+                </div>
+            </div>
+            <nav class="navbar-right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Companies</a></li>
+                    <li><a href="#">Bookmarks</a></li>
+                    <li><a href="#">Progress</a></li>
+                </ul>
+                <div id="profileContainer" class="profile-pic-container">
+                    <span class="profile-initial"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="question-container">
+        <div class="header-section">
+            <div class="header-content">
+                <div class="company-info">
+                    <span class="company-name">TCS</span>
+                </div>
+                <div style="margin-top: 5px;">
+                    <span class="test-info" id="roundInfo">Round 1 • Aptitude Test</span>
+                </div>
+            </div>
+            <div class="test-status">
+                <div class="status-items">
+                    <div class="question-number">
+                        <span class="material-icons" style="font-size: 20px;">quiz</span>
+                        <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">0</span></span>
+                    </div>
+                    <div class="time-elapsed">
+                        <span class="material-icons" style="font-size: 20px;">schedule</span>
+                        <span><span id="timer">00:00</span> elapsed</span>
+                    </div>
+                </div>
+                <!-- No inline onclick, handled in JS -->
+                <button class="end-test-btn">
+                    <span class="material-icons">close</span>
+                    <span>End Test</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-bookmark">
+                <button class="bookmark-btn">
+                    <span class="material-icons">bookmark_border</span>
+                </button>
+            </div>
+            <div class="question-tags">
+                <span class="year-tag">
+                    <span class="material-icons" style="font-size: 16px;">event</span>
+                    <span class="year-text">Loading...</span>
+                </span>
+            </div>
+            <div class="question-text">
+                Loading TCS questions...
+            </div>
+            <form id="questionForm">
+                <div class="options-list">
+                    <!-- Options will be loaded dynamically -->
+                </div>
+                <button type="submit" class="submit-answer-btn">Submit Answer</button>
+                <button type="button" class="view-solution-btn">
+                    <span class="material-icons">lightbulb</span>
+                    View Solution
+                </button>
+                <div class="solution-panel">
+                    <h4>
+                        <span class="material-icons" style="color: #34a853">check_circle</span>
+                        Solution Explanation
+                    </h4>
+                    <p></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="navigation-section">
+            <button class="nav-btn prev-btn">
+                <span class="material-icons">arrow_back</span>
+                Previous
+            </button>
+            <div class="progress-indicator"></div>
+            <button class="nav-btn next-btn">
+                Next
+                <span class="material-icons">arrow_forward</span>
+            </button>
+        </div>
+
+        <!-- 📊 TEST REPORT (initially hidden) -->
+        <div id="testReport" class="question-card" style="display:none; margin-top: 20px;">
+            <h3>Test Report - Round 1 (TCS)</h3>
+
+            <p><strong>Total time:</strong> <span id="reportTotalTime"></span></p>
+            <p>
+                <strong>Questions attempted:</strong>
+                <span id="reportAttempted"></span> /
+                <span id="reportTotal"></span>
+            </p>
+            <p><strong>Correct answers:</strong> <span id="reportCorrect"></span></p>
+            <p><strong>Accuracy:</strong> <span id="reportAccuracy"></span>%</p>
+
+            <p><strong>Fastest question:</strong> <span id="reportFastest"></span></p>
+            <p><strong>Slowest question:</strong> <span id="reportSlowest"></span></p>
+
+            <h4>Time per question</h4>
+            <ul id="reportTimePerQuestion"></ul>
+
+            <button onclick="window.location.href='index.html'"
+                    class="view-practice-btn"
+                    style="margin-top:15px;">
+                Go back to Home
+            </button>
+                    <!-- 🤖 AI Assistant -->
+        <div id="aiAssistant" class="ai-assistant">
+            <button id="aiAssistantButton" class="ai-button" type="button">
+                <span class="material-icons">smart_toy</span>
+            </button>
+            <div id="aiAnalysisPanel" class="ai-panel">
+                <div class="ai-panel-header">
+                    <span class="material-icons">smart_toy</span>
+                    <span>AI Performance Coach</span>
+                </div>
+                <div id="aiAnalysisContent" class="ai-content">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+
+    <script src="TCSdatabase.js"></script>
+    <script>
+        let currentQuestionIndex = 0;
+        let questions = [];
+        let userAnswers = [];
+
+        // timing
+        let totalStartTime = null;
+        let questionStartTime = null;
+        let questionTimes = []; // per-question seconds
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function recordTimeForCurrentQuestion() {
+            if (!questions.length || questionStartTime === null) return;
+            const now = new Date();
+            const elapsedSeconds = Math.floor((now - questionStartTime) / 1000);
+            questionTimes[currentQuestionIndex] =
+                (questionTimes[currentQuestionIndex] || 0) + elapsedSeconds;
+            questionStartTime = new Date(); // reset for next question
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Profile icon
+                const userEmail = localStorage.getItem('userEmail');
+                const profileInitial = document.querySelector('.profile-initial');
+                if (profileInitial) {
+                    profileInitial.textContent = userEmail ? userEmail.charAt(0).toUpperCase() : 'U';
+                }
+
+                const profileContainer = document.getElementById('profileContainer');
+                if (profileContainer) {
+                    profileContainer.style.backgroundColor = '#e91e63';
+                }
+
+                const timerElement = document.getElementById('timer');
+                if (timerElement) timerElement.textContent = '00:00';
+
+                document.getElementById('currentQuestion').textContent = '1';
+                document.getElementById('totalQuestions').textContent = '0';
+
+                await loadQuestions();
+                startTimer();
+            } catch (error) {
+                console.error('Error initializing page:', error);
+            }
+        });
+
+        async function loadQuestions() {
+            try {
+                const questionTextElement = document.querySelector('.question-text');
+                questionTextElement.textContent = 'Loading TCS questions...';
+
+                // Initialize TCS DB and get questions for Round 1
+                await initTCSDB();
+                const freshQuestions = await getTCSQuestionsByRound(1);
+
+                if (!freshQuestions || freshQuestions.length === 0) {
+                    questionTextElement.textContent = 'No TCS questions available. Please add questions in the admin interface.';
+                    return;
+                }
+
+                questions = freshQuestions;
+
+                document.getElementById('totalQuestions').textContent = questions.length;
+
+                // init arrays
+                userAnswers = new Array(questions.length).fill(null);
+                questionTimes = new Array(questions.length).fill(0);
+
+                displayQuestion(currentQuestionIndex);
+            } catch (error) {
+                console.error('Error loading questions:', error);
+                document.querySelector('.question-text').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        function displayQuestion(index) {
+            if (!questions || !questions[index]) {
+                console.error('No question found at index:', index);
+                return;
+            }
+
+            const question = questions[index];
+
+            document.getElementById('currentQuestion').textContent = (index + 1).toString();
+
+            const yearTextEl = document.querySelector('.year-text');
+            if (yearTextEl) {
+                yearTextEl.textContent = question.yearTag || 'Year not specified';
+            }
+
+            document.querySelector('.question-text').textContent = question.text || question.question;
+
+            const optionsContainer = document.querySelector('.options-list');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, i) => {
+                const label = document.createElement('label');
+                label.className = 'option-item';
+                label.innerHTML = `
+                    <input type="radio" name="answer" value="${i}">
+                    <span class="option-radio"></span>
+                    <span class="option-text">${String.fromCharCode(65 + i)}) ${option}</span>
+                `;
+                optionsContainer.appendChild(label);
+            });
+
+            // restore saved answer
+           // restore saved answer
+if (userAnswers[index] !== null && userAnswers[index] !== undefined) {
+    const selector = 'input[value="' + userAnswers[index] + '"]';
+    const radioButton = optionsContainer.querySelector(selector);
+    if (radioButton) {
+        radioButton.checked = true;
+    }
+}
+
+// reset solution panel
+const solutionPanel = document.querySelector('.solution-panel');
+if (solutionPanel) {
+    solutionPanel.classList.remove('visible');
+    const p = solutionPanel.querySelector('p');
+    if (p) p.textContent = '';
+}
+
+// reset per-question timer start
+questionStartTime = new Date();
+}
+
+function startTimer() {
+    totalStartTime = new Date();
+    questionStartTime = new Date();
+
+    setInterval(function () {
+        if (!totalStartTime) return;
+        const now = new Date();
+        const elapsed = Math.floor((now - totalStartTime) / 1000);
+        const timerEl = document.getElementById('timer');
+        if (timerEl) {
+            timerEl.textContent = formatTime(elapsed);
+        }
+    }, 1000);
+}
+
+function showTestReport() {
+    if (!questions.length || !totalStartTime) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    // record last question time
+    recordTimeForCurrentQuestion();
+
+    const totalEndTime = new Date();
+    const totalSeconds = Math.floor((totalEndTime - totalStartTime) / 1000);
+
+    let attempted = 0;
+    let correct = 0;
+
+    questions.forEach(function (q, i) {
+        const ans = userAnswers[i];
+        if (ans !== null && ans !== undefined) {
+            attempted++;
+            if (ans === q.correctAnswer) {
+                correct++;
+            }
+        }
+    });
+
+    const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+    let fastestIndex = null;
+    let slowestIndex = null;
+
+    questions.forEach(function (q, i) {
+        const t = questionTimes[i] || 0;
+        if (fastestIndex === null || t < (questionTimes[fastestIndex] || 0)) {
+            fastestIndex = i;
+        }
+        if (slowestIndex === null || t > (questionTimes[slowestIndex] || 0)) {
+            slowestIndex = i;
+        }
+    });
+
+    document.getElementById('reportTotalTime').textContent = formatTime(totalSeconds);
+    document.getElementById('reportAttempted').textContent = attempted;
+    document.getElementById('reportTotal').textContent = questions.length;
+    document.getElementById('reportCorrect').textContent = correct;
+    document.getElementById('reportAccuracy').textContent = accuracy;
+
+    document.getElementById('reportFastest').textContent =
+        fastestIndex !== null
+            ? 'Q' + (fastestIndex + 1) + ' (' + formatTime(questionTimes[fastestIndex] || 0) + ')'
+            : '-';
+
+    document.getElementById('reportSlowest').textContent =
+        slowestIndex !== null
+            ? 'Q' + (slowestIndex + 1) + ' (' + formatTime(questionTimes[slowestIndex] || 0) + ')'
+            : '-';
+
+    const list = document.getElementById('reportTimePerQuestion');
+    list.innerHTML = '';
+    questions.forEach(function (q, i) {
+        const li = document.createElement('li');
+        const t = questionTimes[i] || 0;
+        const ans = userAnswers[i];
+        const isCorrect = ans === q.correctAnswer;
+        const status =
+            ans == null ? 'Not attempted' : (isCorrect ? 'Correct' : 'Incorrect');
+
+        li.textContent = 'Q' + (i + 1) + ': ' + formatTime(t) + ' • ' + status;
+        list.appendChild(li);
+    });
+
+    // hide question UI, show report
+    const questionCard = document.querySelector('.question-card');
+    const navSection = document.querySelector('.navigation-section');
+    const endBtn = document.querySelector('.end-test-btn');
+
+    if (questionCard) questionCard.style.display = 'none';
+    if (navSection) navSection.style.display = 'none';
+    if (endBtn) endBtn.style.display = 'none';
+
+    document.getElementById('testReport').style.display = 'block';
+}
+
+
+        // Handle form submission
+        const questionForm = document.getElementById('questionForm');
+        if (questionForm) {
+            questionForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+                if (selectedAnswer) {
+                    const answerIndex = parseInt(selectedAnswer.value);
+                    const currentQuestion = questions[currentQuestionIndex];
+
+                    userAnswers[currentQuestionIndex] = answerIndex;
+
+                    document.querySelectorAll('.option-item').forEach(item => {
+                        item.classList.remove('correct', 'incorrect');
+                    });
+
+                    const options = document.querySelectorAll('.option-item');
+                    options[currentQuestion.correctAnswer].classList.add('correct');
+                    if (answerIndex !== currentQuestion.correctAnswer) {
+                        options[answerIndex].classList.add('incorrect');
+                    }
+
+                    const solutionPanel = document.querySelector('.solution-panel');
+                    solutionPanel.querySelector('p').textContent =
+                        currentQuestion.explanation || 'No explanation available.';
+                    solutionPanel.classList.add('visible');
+                }
+            });
+        }
+
+        // View Solution button
+        const viewSolutionBtn = document.querySelector('.view-solution-btn');
+        if (viewSolutionBtn) {
+            viewSolutionBtn.addEventListener('click', function() {
+                const currentQuestion = questions[currentQuestionIndex];
+                if (!currentQuestion) return;
+
+                document.querySelectorAll('.option-item').forEach((item, index) => {
+                    item.classList.remove('correct', 'incorrect');
+                    if (index === currentQuestion.correctAnswer) {
+                        item.classList.add('correct');
+                    }
+                });
+
+                const solutionPanel = document.querySelector('.solution-panel');
+                solutionPanel.querySelector('p').textContent =
+                    currentQuestion.explanation || 'No explanation available.';
+                solutionPanel.classList.add('visible');
+            });
+        }
+
+        // Navigation
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    recordTimeForCurrentQuestion();
+                    currentQuestionIndex--;
+                    displayQuestion(currentQuestionIndex);
+                }
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    recordTimeForCurrentQuestion();
+                    currentQuestionIndex++;
+                    displayQuestion(currentQuestionIndex);
+                }
+            });
+        }
+
+        // End test
+        const endTestBtn = document.querySelector('.end-test-btn');
+        if (endTestBtn) {
+            endTestBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to end the test?')) {
+                    showTestReport();
+                }
+            });
+        }
+
+        // Bookmark
+        const bookmarkBtn = document.querySelector('.bookmark-btn');
+        if (bookmarkBtn) {
+            bookmarkBtn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-icons');
+                icon.textContent = icon.textContent === 'bookmark_border'
+                    ? 'bookmark'
+                    : 'bookmark_border';
+            });
+        }
+        function generateAIInsights() {
+    var contentEl = document.getElementById('aiAnalysisContent');
+    if (!contentEl || !questions || !questions.length) return;
+
+    var total = questions.length;
+    var attempted = 0;
+    var correct = 0;
+    var totalTime = 0;
+
+    var slowQuestions = [];
+    var weakQuestions = [];
+    var notAttempted = [];
+
+    // Compute stats
+    for (var i = 0; i < total; i++) {
+        var t = questionTimes[i] || 0;
+        totalTime += t;
+
+        var ans = userAnswers[i];
+        if (ans !== null && ans !== undefined) {
+            attempted++;
+            if (ans === questions[i].correctAnswer) {
+                correct++;
+            } else {
+                weakQuestions.push(i);
+            }
+        } else {
+            notAttempted.push(i);
+        }
+    }
+
+    var accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+    var avgTime = total ? totalTime / total : 0;
+
+    // Identify "slow" questions (t > 1.3 * avg)
+    for (var j = 0; j < total; j++) {
+        var tj = questionTimes[j] || 0;
+        if (avgTime > 0 && tj > avgTime * 1.3) {
+            slowQuestions.push(j);
+        }
+    }
+
+    // Build advice text
+    var html = "";
+
+    // Overall summary
+    html += "<p><strong>Overall performance:</strong> ";
+    if (accuracy >= 80) {
+        html += "Great job! Your accuracy is " + accuracy + "%, which is strong. Keep practising to improve speed.";
+    } else if (accuracy >= 50) {
+        html += "Decent start. Your accuracy is " + accuracy + "%. Focus on your weak questions to push this higher.";
+    } else {
+        html += "You need improvement. Your accuracy is " + accuracy + "%. Spend more time revising concepts and reattempting wrong questions.";
+    }
+    html += "</p>";
+
+    // Speed comment
+    html += "<p><strong>Speed analysis:</strong> ";
+    if (avgTime > 0) {
+        html += "On average you spent about " + formatTime(Math.round(avgTime)) + " per question.";
+    } else {
+        html += "Not enough data to analyse speed.";
+    }
+    html += "</p>";
+
+    // Not attempted
+    if (notAttempted.length > 0) {
+        html += "<p><strong>Questions not attempted:</strong></p><ul>";
+        for (var k = 0; k < notAttempted.length; k++) {
+            var qIndex = notAttempted[k];
+            html += "<li>Q" + (qIndex + 1) + " – Try to at least eliminate wrong options and make an educated guess.</li>";
+        }
+        html += "</ul>";
+    }
+
+    // Weak questions (wrong answers)
+    if (weakQuestions.length > 0) {
+        html += "<p><strong>Questions to improve:</strong></p><ul>";
+        for (var w = 0; w < weakQuestions.length; w++) {
+            var wIndex = weakQuestions[w];
+            var shortText = questions[wIndex].text || questions[wIndex].question || "";
+            if (shortText.length > 80) {
+                shortText = shortText.substring(0, 80) + "...";
+            }
+            html += "<li>Q" + (wIndex + 1) + " – Revisit this question: \"" + shortText + "\"</li>";
+        }
+        html += "</ul>";
+    }
+
+    // Slow questions
+    if (slowQuestions.length > 0) {
+        html += "<p><strong>Time-consuming questions:</strong></p><ul>";
+        for (var s = 0; s < slowQuestions.length; s++) {
+            var sIndex = slowQuestions[s];
+            html += "<li>Q" + (sIndex + 1) + " – Took around " +
+                formatTime(Math.round(questionTimes[sIndex] || 0)) +
+                ". Practise similar type to improve speed.</li>";
+        }
+        html += "</ul>";
+    }
+
+    // If there is topic/tag info
+    var hasTopic = false;
+    for (var tIndex = 0; tIndex < questions.length; tIndex++) {
+        if (questions[tIndex].topic || questions[tIndex].tag) {
+            hasTopic = true;
+            break;
+        }
+    }
+    if (hasTopic) {
+        html += "<p><strong>Topic suggestion:</strong> Focus more on the topics of the questions you got wrong (e.g., ";
+        var exampleTopics = [];
+        for (var z = 0; z < weakQuestions.length; z++) {
+            var q = questions[weakQuestions[z]];
+            var topicName = q.topic || q.tag;
+            if (topicName && exampleTopics.indexOf(topicName) === -1) {
+                exampleTopics.push(topicName);
+            }
+        }
+        if (exampleTopics.length > 0) {
+            html += exampleTopics.join(", ") + ").";
+        } else {
+            html += "check the explanations and revise those concepts.";
+        }
+        html += "</p>";
+    }
+
+    if (!weakQuestions.length && !notAttempted.length) {
+        html += "<p><strong>Great!</strong> You answered everything correctly. Next step: try to reduce your average time per question.</p>";
+    }
+
+    contentEl.innerHTML = html;
+}
+document.addEventListener('DOMContentLoaded', function() {
+    var aiBtn = document.getElementById('aiAssistantButton');
+    var aiPanel = document.getElementById('aiAnalysisPanel');
+
+    if (aiBtn && aiPanel) {
+        aiBtn.addEventListener('click', function() {
+            // Toggle panel
+            if (aiPanel.style.display === 'block') {
+                aiPanel.style.display = 'none';
+            } else {
+                aiPanel.style.display = 'block';
+                generateAIInsights();
+            }
+        });
+    }
+});
+
+    </script>
+</body>
+</html>

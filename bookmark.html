@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementPro - My Bookmarks</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .bookmarks-container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .bookmark-card { background: white; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 20px; }
+        .bookmark-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 15px; }
+        .company-tag { font-weight: 600; color: #1a73e8; }
+        .remove-bookmark-btn { background: none; border: none; color: #d93025; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .question-text { font-size: 16px; margin-bottom: 15px; }
+        .options-list .option { margin-bottom: 5px; }
+        .options-list .correct-option { color: #34a853; font-weight: 500; }
+        .no-bookmarks { text-align: center; color: #5f6368; padding: 50px 20px; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-left"><div class="logo">PlacementPro</div></div>
+            <nav class="navbar-right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Companies</a></li>
+                    <li><a href="bookmarks.html" class="active">Bookmarks</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bookmarks-container">
+        <h2>My Bookmarks</h2>
+        <div id="bookmarksList">
+            </div>
+    </div>
+
+    <script src="bookmark-db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadBookmarks);
+
+        async function loadBookmarks() {
+            const bookmarksList = document.getElementById('bookmarksList');
+            try {
+                const bookmarks = await getAllBookmarks();
+                bookmarksList.innerHTML = ''; // Clear previous content
+
+                if (bookmarks.length === 0) {
+                    bookmarksList.innerHTML = '<div class="no-bookmarks"><span class="material-icons" style="font-size: 48px;">bookmark_border</span><h3>No Bookmarks Yet</h3><p>You can bookmark questions from the practice tests.</p></div>';
+                    return;
+                }
+
+                bookmarks.forEach(q => {
+                    const card = document.createElement('div');
+                    card.className = 'bookmark-card';
+                    card.innerHTML = `
+                        <div class="bookmark-header">
+                            <span class="company-tag">${q.company} - Round ${q.round}</span>
+                            <button class="remove-bookmark-btn" onclick="removeAndReload('${q.uniqueId}')">
+                                <span class="material-icons">delete</span> Remove
+                            </button>
+                        </div>
+                        <p class="question-text">${q.text}</p>
+                        <div class="options-list">
+                            ${q.options.map((opt, i) => `
+                                <div class="option ${i === q.correctAnswer ? 'correct-option' : ''}">
+                                    ${String.fromCharCode(65 + i)}) ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    bookmarksList.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading bookmarks:', error);
+                bookmarksList.innerHTML = '<p>Error loading bookmarks.</p>';
+            }
+        }
+
+        async function removeAndReload(uniqueId) {
+            if (confirm('Are you sure you want to remove this bookmark?')) {
+                await removeBookmark(uniqueId);
+                loadBookmarks(); // Reload the list
+            }
+        }
+    </script>
+</body>
+</html>
